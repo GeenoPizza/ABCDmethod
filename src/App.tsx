@@ -55,12 +55,12 @@ const hexToRgba = (hex: string, alpha: number) => {
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeInOut' } }
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeInOut' as Easing } }
 };
 
 const scaleIn = {
   hidden: { opacity: 0, scale: 0.96 },
-  visible: { opacity: 1, scale: 1, transition: { duration: 0.5, ease: 'easeInOut' } }
+  visible: { opacity: 1, scale: 1, transition: { duration: 0.5, ease: 'easeInOut' as Easing} }
 };
 
 const staggerParent = {
@@ -75,7 +75,7 @@ const staggerParent = {
 
 const pillVariant = {
   hidden: { opacity: 0, y: 14 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: 'easeInOut' } }
+  visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: 'easeInOut' as Easing } }
 };
 
 const ABCDMetronome = () => {
@@ -550,7 +550,7 @@ const ABCDMetronome = () => {
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -20 }}
-                    transition={{ duration: 0.65, ease: 'easeInOut' }}
+                    transition={{ duration: 0.65, ease: 'easeInOut' as Easing }}
                     className="rounded-[24px] border border-white/10 bg-white/5 px-10 py-16 text-center shadow-inner backdrop-blur"
                   >
                     <span className="text-xs uppercase tracking-[0.36em] text-neutral-500">Preparazione</span>
@@ -772,7 +772,7 @@ const ABCDMetronome = () => {
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.4, ease: 'easeInOut' }}
+                    transition={{ duration: 0.4, ease: 'easeInOut' as Easing }}
                     className="mt-6 space-y-8 text-neutral-200"
                   >
                     <div>
