@@ -646,7 +646,7 @@ const ABCDMetronome = () => {
                             step="0.01"
                             value={volume}
                             onChange={(e) => setVolume(Number(e.target.value))}
-                            className="flex-1 accent-[#3e5c55] [--tw-ring-color:transparent]"
+                            className="flex-1 accent-[#00aeb3] [--tw-ring-color:transparent]"
                           />
                           <span className="text-xs text-neutral-400 w-10 text-right">{Math.round(volume * 100)}%</span>
                         </div>
@@ -703,10 +703,10 @@ const ABCDMetronome = () => {
 
                 <button
                   onClick={handleStartStop}
-                  className={`group relative flex flex-1 items-center justify-center gap-3 overflow-hidden rounded-2xl px-10 py-4 text-lg font-semibold transition shadow-[0_18px_40px_rgba(7,24,19,0.4)] ${
+                  className={`group relative flex flex-1 items-center justify-center gap-3 overflow-hidden rounded-2xl px-10 py-4 text-lg font-semibold transition shadow-[0_18px_40px_rgba(0,160,170,0.18)] ${
                     isRunning && !isPaused
                       ? 'border border-red-500/20 bg-gradient-to-r from-[#734848] to-[#5a3535] text-red-50'
-                      : 'border border-emerald-400/20 bg-gradient-to-r from-[#3e5c55] to-[#2e4741] text-emerald-50'
+                      : 'border border-[#00ced1]/30 bg-gradient-to-r from-[#087f83] to-[#075c64] text-[#eaffff]'
                   }`}
                 >
                   <span className="absolute inset-0 opacity-0 transition duration-300 group-hover:opacity-100" style={{ background: 'linear-gradient(120deg, rgba(255,255,255,0.25), rgba(255,255,255,0))' }} />
@@ -789,7 +789,7 @@ const ABCDMetronome = () => {
                           type="range"
                           value={targetBPM}
                           onChange={(e) => setTargetBPM(Number(e.target.value))}
-                          className="flex-1 accent-[#3e5c55] [--tw-ring-color:transparent]"
+                          className="flex-1 accent-[#00aeb3] [--tw-ring-color:transparent]"
                           min="40"
                           max="240"
                           disabled={isRunning && !isPaused}
@@ -873,7 +873,7 @@ const ABCDMetronome = () => {
                                 step="1"
                                 value={phasePercentages[key]}
                                 onChange={(e) => updatePhasePercentage(key, Number(e.target.value))}
-                                className="w-full accent-[#3e5c55] [--tw-ring-color:transparent]"
+                                className="w-full accent-[#00aeb3] [--tw-ring-color:transparent]"
                                 disabled={isRunning && !isPaused}
                               />
                             )}
