@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Play, Pause, SkipForward, RotateCcw, ChevronDown, ChevronUp, Plus, Minus, Volume2 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, type Easing } from 'framer-motion';
 
 type PhaseKey = 'A' | 'B' | 'C' | 'D';
 
@@ -98,10 +98,10 @@ const ABCDMetronome = () => {
   const audioContextRef = useRef<AudioContext | null>(null);
   const nextNoteTimeRef = useRef(0);
   const currentNoteRef = useRef(0);
-  const timerIdRef = useRef<NodeJS.Timeout | null>(null);
-  const intervalIdRef = useRef<NodeJS.Timeout | null>(null);
-  const globalIntervalRef = useRef<NodeJS.Timeout | null>(null);
-  const countdownTimeoutsRef = useRef<NodeJS.Timeout[]>([]);
+  const timerIdRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const intervalIdRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const globalIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const countdownTimeoutsRef = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   const subdivisions = {
     quarter: { name: 'Quarti', beats: 1 },
