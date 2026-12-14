@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Play, Pause, SkipForward, RotateCcw, ChevronDown, ChevronUp, Plus, Minus, Volume2 } from 'lucide-react';
-import { motion, AnimatePresence, type Easing } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 
 type PhaseKey = 'A' | 'B' | 'C' | 'D';
 
@@ -18,10 +18,10 @@ type PhasePercentages = Record<PhaseKey, number>;
 const phaseOrder: PhaseKey[] = ['A', 'B', 'C', 'D'];
 
 const phaseStyles: Record<PhaseKey, PhaseStyle> = {
-  A: { name: 'Attenzione', color: 'from-[#3979ff] to-[#2454bd]', textColor: 'text-[#9bbcff]', accent: '#5b91ff' },
-  B: { name: 'Base', color: 'from-[#e8a832] to-[#bd7d19]', textColor: 'text-[#ffd58a]', accent: '#f2b84b' },
-  C: { name: 'Challenge', color: 'from-[#ff765e] to-[#c94738]', textColor: 'text-[#ffad9d]', accent: '#ff765e' },
-  D: { name: 'Destinazione', color: 'from-[#19c99a] to-[#128b72]', textColor: 'text-[#8cebd0]', accent: '#20d6a5' }
+  A: { name: 'Attenzione', color: 'from-[#4d6bb3] to-[#345997]', textColor: 'text-[#98b5f5]', accent: '#5f8dff' },
+  B: { name: 'Base', color: 'from-[#d8a343] to-[#b9852c]', textColor: 'text-[#f4d48a]', accent: '#f1b54f' },
+  C: { name: 'Challenge', color: 'from-[#d46c4a] to-[#b55133]', textColor: 'text-[#ffb08a]', accent: '#ff865c' },
+  D: { name: 'Destinazione', color: 'from-[#3a9d7a] to-[#2a7c5f]', textColor: 'text-[#9de7c6]', accent: '#5dda9d' }
 };
 
 const defaultPhaseDurations: PhaseDurations = {
@@ -98,10 +98,10 @@ const ABCDMetronome = () => {
   const audioContextRef = useRef<AudioContext | null>(null);
   const nextNoteTimeRef = useRef(0);
   const currentNoteRef = useRef(0);
-  const timerIdRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const intervalIdRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const globalIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const countdownTimeoutsRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const timerIdRef = useRef<NodeJS.Timeout | null>(null);
+  const intervalIdRef = useRef<NodeJS.Timeout | null>(null);
+  const globalIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const countdownTimeoutsRef = useRef<NodeJS.Timeout[]>([]);
 
   const subdivisions = {
     quarter: { name: 'Quarti', beats: 1 },
@@ -508,11 +508,11 @@ const ABCDMetronome = () => {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#090d12] text-white">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(0,206,209,0.10),_transparent_62%)]" />
-      <div className="pointer-events-none absolute -bottom-32 left-[12%] h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,_rgba(0,206,209,0.12),_transparent_68%)] blur-3xl" />
-      <div className="pointer-events-none absolute -top-48 right-[-10%] h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,_rgba(38,91,112,0.14),_transparent_70%)] blur-3xl" />
-      <div className="relative z-10 mx-auto max-w-6xl px-4 pb-12 pt-8 sm:px-8 sm:pt-10">
+    <div className="relative min-h-screen overflow-hidden bg-[#0b0d0e] text-white">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(156,176,196,0.12),_transparent_62%)]" />
+      <div className="pointer-events-none absolute -bottom-32 left-[12%] h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,_rgba(96,129,118,0.18),_transparent_68%)] blur-3xl" />
+      <div className="pointer-events-none absolute -top-48 right-[-10%] h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,_rgba(71,85,105,0.16),_transparent_70%)] blur-3xl" />
+      <div className="relative z-10 mx-auto max-w-6xl px-6 pb-20 pt-12 sm:px-10">
         <motion.header
           variants={fadeUp}
           initial="hidden"
@@ -520,10 +520,10 @@ const ABCDMetronome = () => {
           className="flex flex-col gap-5 text-center lg:text-left"
         >
           <h1 className="text-4xl font-light leading-tight text-neutral-100 sm:text-5xl lg:text-[3.35rem]">
-            <span className="font-semibold text-[#00ced1]">A</span>
-            <span className="font-semibold text-[#f2b84b]">B</span>
-            <span className="font-semibold text-[#ff765e]">C</span>
-            <span className="font-semibold text-[#20d6a5]">D</span>
+            <span className="font-semibold text-[#88a7d0]">A</span>
+            <span className="font-semibold text-[#c2b68a]">B</span>
+            <span className="font-semibold text-[#d9a88a]">C</span>
+            <span className="font-semibold text-[#8ab7aa]">D</span>
             <span className="pl-2 font-light text-neutral-300">method</span>
           </h1>
           <p className="max-w-xl text-sm text-neutral-500 lg:text-base">
@@ -646,7 +646,7 @@ const ABCDMetronome = () => {
                             step="0.01"
                             value={volume}
                             onChange={(e) => setVolume(Number(e.target.value))}
-                            className="flex-1 accent-[#00aeb3] [--tw-ring-color:transparent]"
+                            className="flex-1 accent-[#3e5c55] [--tw-ring-color:transparent]"
                           />
                           <span className="text-xs text-neutral-400 w-10 text-right">{Math.round(volume * 100)}%</span>
                         </div>
@@ -703,10 +703,10 @@ const ABCDMetronome = () => {
 
                 <button
                   onClick={handleStartStop}
-                  className={`group relative flex flex-1 items-center justify-center gap-3 overflow-hidden rounded-2xl px-10 py-4 text-lg font-semibold transition shadow-[0_18px_40px_rgba(0,160,170,0.18)] ${
+                  className={`group relative flex flex-1 items-center justify-center gap-3 overflow-hidden rounded-2xl px-10 py-4 text-lg font-semibold transition shadow-[0_18px_40px_rgba(7,24,19,0.4)] ${
                     isRunning && !isPaused
                       ? 'border border-red-500/20 bg-gradient-to-r from-[#734848] to-[#5a3535] text-red-50'
-                      : 'border border-[#00ced1]/30 bg-gradient-to-r from-[#087f83] to-[#075c64] text-[#eaffff]'
+                      : 'border border-emerald-400/20 bg-gradient-to-r from-[#3e5c55] to-[#2e4741] text-emerald-50'
                   }`}
                 >
                   <span className="absolute inset-0 opacity-0 transition duration-300 group-hover:opacity-100" style={{ background: 'linear-gradient(120deg, rgba(255,255,255,0.25), rgba(255,255,255,0))' }} />
@@ -789,7 +789,7 @@ const ABCDMetronome = () => {
                           type="range"
                           value={targetBPM}
                           onChange={(e) => setTargetBPM(Number(e.target.value))}
-                          className="flex-1 accent-[#00aeb3] [--tw-ring-color:transparent]"
+                          className="flex-1 accent-[#3e5c55] [--tw-ring-color:transparent]"
                           min="40"
                           max="240"
                           disabled={isRunning && !isPaused}
@@ -873,7 +873,7 @@ const ABCDMetronome = () => {
                                 step="1"
                                 value={phasePercentages[key]}
                                 onChange={(e) => updatePhasePercentage(key, Number(e.target.value))}
-                                className="w-full accent-[#00aeb3] [--tw-ring-color:transparent]"
+                                className="w-full accent-[#3e5c55] [--tw-ring-color:transparent]"
                                 disabled={isRunning && !isPaused}
                               />
                             )}
